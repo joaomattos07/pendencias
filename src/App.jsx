@@ -1,11 +1,13 @@
 import { useState } from 'react'
+import { supabase } from './supabase'
 
 export default function App() {
   const [visivel, setVisivel] = useState(false)
   const [erros, setErros] = useState({})
   const [carregando, setCarregando] = useState(false)
+  const [entrou, setEntrou] = useState(false)
 
-  function entrar(e) {
+  async function entrar(e) {
     e.preventDefault()
 
     const email = e.target.email.value
@@ -25,7 +27,22 @@ export default function App() {
     if (Object.keys(novosErros).length > 0) return
 
     setCarregando(true)
-    setTimeout(() => setCarregando(false), 2000)
+
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password: senha,
+      })
+
+      if (error) {
+        setErros({ geral: 'E-mail ou senha incorretos.' })
+        return
+      }
+
+      setEntrou(true)
+    } finally {
+      setCarregando(false)
+    }
   }
 
   return (
@@ -35,6 +52,8 @@ export default function App() {
 
       <div className="relative w-full max-w-sm rounded-3xl border border-white/20 bg-white/10 p-8 backdrop-blur-2xl">
         <h1 className="text-2xl font-semibold text-white">Entrar</h1>
+
+        {entrou && <p className="mt-6 text-white">Você entrou.</p>}
 
         <form noValidate onSubmit={entrar} className="mt-6 grid gap-4">
           <div className="grid gap-1.5">
@@ -64,6 +83,8 @@ export default function App() {
               <a href="#" className="hover:text-white">Esqueci minha senha</a>
             </div>
           </div>
+
+          {erros.geral && <p className="text-sm text-red-300">{erros.geral}</p>}
 
           <button
             type="submit"
