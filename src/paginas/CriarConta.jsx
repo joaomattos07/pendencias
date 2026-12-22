@@ -2,6 +2,10 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../supabase'
 import TelaVidro from '../componentes/TelaVidro'
+import Cabecalho from '../componentes/Cabecalho'
+
+const campo =
+  'w-full rounded-xl border border-transparent bg-white/8 px-4 py-3 text-white outline-none placeholder:text-white/45 focus:border-white/40 [color-scheme:dark]'
 
 export default function CriarConta() {
   const [visivel, setVisivel] = useState(false)
@@ -66,11 +70,11 @@ export default function CriarConta() {
   if (enviado) {
     return (
       <TelaVidro>
-        <h1 className="text-2xl font-semibold text-white">Confira seu e-mail</h1>
-        <p className="mt-4 text-stone-200">
-          Enviamos um link de confirmação. Clique nele e depois entre com a sua conta.
-        </p>
-        <Link to="/" className="mt-6 block text-center font-medium text-white hover:underline">
+        <Cabecalho
+          titulo="Confira seu e-mail"
+          subtitulo="Enviamos um link de confirmação. Clique nele e depois entre com a sua conta."
+        />
+        <Link to="/entrar" className="mt-8 block text-center font-medium text-white hover:underline">
           Ir para o login
         </Link>
       </TelaVidro>
@@ -79,38 +83,41 @@ export default function CriarConta() {
 
   return (
     <TelaVidro>
-      <h1 className="text-2xl font-semibold text-white">Criar conta</h1>
+      <Cabecalho titulo="Criar conta" subtitulo="Crie sua conta para começar a anotar suas pendências." />
 
-      <form noValidate onSubmit={criar} className="mt-6 grid gap-4">
+      <form noValidate onSubmit={criar} className="mt-8 grid gap-4">
         <div className="grid gap-1.5">
-          <label htmlFor="email" className="text-sm text-stone-200">E-mail</label>
+          <label htmlFor="email" className="sr-only">E-mail</label>
           <input
             id="email"
             type="email"
             autoComplete="email"
-            className="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white outline-none focus:border-white"
+            placeholder="Digite seu e-mail"
+            className={campo}
           />
           {erros.email && <p className="text-sm text-red-300">{erros.email}</p>}
         </div>
 
         <div className="grid gap-1.5">
-          <label htmlFor="senha" className="text-sm text-stone-200">Senha</label>
+          <label htmlFor="senha" className="sr-only">Senha</label>
           <input
             id="senha"
             type={visivel ? 'text' : 'password'}
             autoComplete="new-password"
-            className="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white outline-none focus:border-white"
+            placeholder="Crie uma senha"
+            className={campo}
           />
           {erros.senha && <p className="text-sm text-red-300">{erros.senha}</p>}
         </div>
 
         <div className="grid gap-1.5">
-          <label htmlFor="confirmar" className="text-sm text-stone-200">Confirmar senha</label>
+          <label htmlFor="confirmar" className="sr-only">Confirmar senha</label>
           <input
             id="confirmar"
             type={visivel ? 'text' : 'password'}
             autoComplete="new-password"
-            className="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white outline-none focus:border-white"
+            placeholder="Confirme a senha"
+            className={campo}
           />
           {erros.confirmar && <p className="text-sm text-red-300">{erros.confirmar}</p>}
           <button
@@ -134,7 +141,7 @@ export default function CriarConta() {
       </form>
 
       <p className="mt-6 text-center text-sm text-stone-300">
-        Já tem conta? <Link to="/" className="font-medium text-white hover:underline">Entrar</Link>
+        Já tem conta? <Link to="/entrar" className="font-medium text-white hover:underline">Entrar</Link>
       </p>
     </TelaVidro>
   )

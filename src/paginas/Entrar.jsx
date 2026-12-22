@@ -2,6 +2,10 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../supabase'
 import TelaVidro from '../componentes/TelaVidro'
+import Cabecalho from '../componentes/Cabecalho'
+
+const campo =
+  'w-full rounded-xl border border-transparent bg-white/8 px-4 py-3 text-white outline-none placeholder:text-white/45 focus:border-white/40 [color-scheme:dark]'
 
 export default function Entrar() {
   const [visivel, setVisivel] = useState(false)
@@ -49,35 +53,38 @@ export default function Entrar() {
 
   return (
     <TelaVidro>
-      <h1 className="text-2xl font-semibold text-white">Entrar</h1>
+      <Cabecalho titulo="Entrar" subtitulo="Digite seus dados para acessar o painel." />
 
-      <form noValidate onSubmit={entrar} className="mt-6 grid gap-4">
+      <form noValidate onSubmit={entrar} className="mt-8 grid gap-4">
         <div className="grid gap-1.5">
-          <label htmlFor="email" className="text-sm text-stone-200">E-mail</label>
+          <label htmlFor="email" className="sr-only">E-mail</label>
           <input
             id="email"
             type="email"
             autoComplete="email"
-            className="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white outline-none focus:border-white"
+            placeholder="Digite seu e-mail"
+            className={campo}
           />
           {erros.email && <p className="text-sm text-red-300">{erros.email}</p>}
         </div>
 
         <div className="grid gap-1.5">
-          <label htmlFor="senha" className="text-sm text-stone-200">Senha</label>
+          <label htmlFor="senha" className="sr-only">Senha</label>
           <input
             id="senha"
             type={visivel ? 'text' : 'password'}
             autoComplete="current-password"
-            className="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white outline-none focus:border-white"
+            placeholder="Digite sua senha"
+            className={campo}
           />
           {erros.senha && <p className="text-sm text-red-300">{erros.senha}</p>}
-          <div className="flex justify-between text-sm text-stone-300">
-            <button type="button" onClick={() => setVisivel(!visivel)} className="hover:text-white">
-              {visivel ? 'Ocultar senha' : 'Mostrar senha'}
-            </button>
-            <a href="#" className="hover:text-white">Esqueci minha senha</a>
-          </div>
+          <button
+            type="button"
+            onClick={() => setVisivel(!visivel)}
+            className="justify-self-start text-sm text-stone-300 hover:text-white"
+          >
+            {visivel ? 'Ocultar senha' : 'Mostrar senha'}
+          </button>
         </div>
 
         {erros.geral && <p className="text-sm text-red-300">{erros.geral}</p>}

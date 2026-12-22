@@ -16,7 +16,7 @@ export default function RotaProtegida() {
   }, [])
 
   if (sessao === undefined) return null
-  if (!sessao) return <Navigate to="/" replace />
+  if (!sessao) return <Navigate to="/entrar" replace />
 
   return <Outlet />
 }
